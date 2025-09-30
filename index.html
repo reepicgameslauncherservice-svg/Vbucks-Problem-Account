@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Notifica Epic Games</title>
+  <style>
+    body{font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#f3f4f6; padding:24px}
+    .container{max-width:720px;margin:40px auto}
+    .card{background:#fff;border-radius:12px;box-shadow:0 6px 24px rgba(15,23,42,0.08);overflow:hidden}
+    .header{display:flex;align-items:center;gap:14px;padding:20px 24px;background:linear-gradient(90deg,#111827,#0b1220);color:#fff}
+    .logo{width:56px;height:56px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#000}
+    .logo b{font-size:18px}
+    .hdr-txt{font-size:14px;opacity:0.9}
+    .title{font-size:18px;font-weight:700}
+    .body{padding:28px 24px;color:#0f172a}
+    .muted{color:#6b7280}
+    .notice{border-left:4px solid #ef4444;background:#fff7f7;padding:14px;border-radius:8px;margin:16px 0}
+    .button{display:inline-block;padding:10px 16px;border-radius:8px;background:#111827;color:#fff;text-decoration:none;font-weight:600;margin-top:10px}
+    .table{background:#f8fafc;padding:12px;border-radius:8px;margin:16px 0}
+    .small{font-size:13px}
+    .footer{padding:20px 24px;background:#f8fafc;color:#6b7280;font-size:13px}
+    .mono{font-family:monospace;background:#eef2ff;padding:6px 8px;border-radius:6px}
+    .center{text-align:center}
+    .link-like{display:inline-block;padding:12px 18px;border-radius:8px;background:#0b1220;color:#fff;text-decoration:none;font-weight:700}
+    .watermark{position:fixed;right:18px;bottom:18px;background:rgba(255,255,255,0.9);border-radius:8px;padding:8px 12px;font-weight:700;color:#ef4444;box-shadow:0 6px 20px rgba(2,6,23,0.12);display:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Landing / link page -->
+    <div id="landing" class="card body center">
+      <h2 style="margin-top:6px">Notifica importante per l'account</h2>
+      <p class="muted">Clicca il pulsante qui sotto per visualizzare i dettagli della recente attività rilevata.</p>
+      <a id="openDetails" class="link-like" href="#">Clicca qui per dettagli</a>
+    </div>
+
+    <!-- Full fake email (hidden initially) -->
+    <div id="fullEmail" style="display:none;margin-top:20px">
+      <div class="card">
+        <div class="header">
+          <div class="logo" aria-hidden="true"><b>EG</b></div>
+          <div>
+            <div class="title">Epic Games Player Support</div>
+            <div class="hdr-txt">Notifica ufficiale riguardante il tuo account Fortnite</div>
+          </div>
+        </div>
+
+        <div class="body">
+          <p>Ciao <strong>nlogux</strong>,</p>
+
+          <p>Abbiamo rilevato un'anomalia nel tuo profilo Fortnite durante le ultime sessioni di gioco. Il nostro sistema anti-cheat ha identificato l'utilizzo di <strong>macro associate al piccone</strong>, con conferma dell'identificazione in tempi rapidi. Nei giorni scorsi abbiamo inoltre modificato temporaneamente la tua password più volte per poter verificare e identificare eventuali attività sospette legate alle macro.</p>
+
+          <div class="notice">
+            <strong>Segnalazione incrociata:</strong> è stata riscontrata attività analoga da un altro giocatore nella tua regione. Per questo motivo, è stata applicata una penalità di <strong>–100 V‑Bucks</strong> relativa alla segnalazione incrociata.
+          </div>
+
+          <p>Ti starai chiedendo perché il saldo del tuo account è calato di <strong>–800 V‑Bucks</strong>. La riduzione complessiva si applica per due motivi:</p>
+
+          <ol>
+            <li>Uso di macro identificato automaticamente dal sistema.</li>
+            <li>Comportamento in chat: durante la mappa <em>Delulu</em> (introdotta di recente) sono stati rilevati insulti e linguaggio offensivo rivolti ad altri giocatori.</li>
+          </ol>
+
+          <div class="table small">
+            <div><strong>Dettagli evento</strong></div>
+            <div style="display:flex;gap:16px;margin-top:8px;flex-wrap:wrap">
+              <div class="mono">Penalità applicata: -800 V‑Bucks</div>
+              <div class="mono">Penalità incrociata: -100 V‑Bucks</div>
+              <div class="mono">Ragione: macro + comportamento in chat</div>
+            </div>
+          </div>
+
+          <p>Poiché non risultano sanzioni pregresse associate al tuo account, invece di procedere con una sospensione permanente, abbiamo applicato questa riduzione come misura correttiva. Ti invitiamo a rispettare il regolamento per evitare sanzioni future più severe.</p>
+
+          <a class="button" href="https://www.epicgames.com/account/transactions" target="_blank">Visualizza attività account</a>
+
+          <p class="muted small" style="margin-top:12px">Se ritieni che questa decisione sia un errore, puoi rispondere a questa comunicazione fornendo eventuali dettagli. Nota: le richieste di revisione sono soggette a verifica.</p>
+
+          <hr style="border:none;border-top:1px solid #eef2ff;margin:18px 0" />
+
+          <p class="small">Cordiali saluti,<br><strong>Epic Games Player Support</strong></p>
+        </div>
+
+        <div class="footer">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div>© Epic Games, Inc. — Supporto giocatori</div>
+            <div class="small muted">Questo messaggio è una comunicazione automatica e non accetta risposte dirette.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Apri la email completa al click
+    document.getElementById('openDetails').addEventListener('click', function(e){
+      e.preventDefault();
+      document.getElementById('landing').style.display = 'none';
+      document.getElementById('fullEmail').style.display = 'block';
+      // mostra watermark dopo 8 secondi per non creare panico
+      setTimeout(function(){ document.getElementById('watermark').style.display = 'block'; }, 8000);
+    });
+
+    // se vuoi che apra direttamente in una nuova finestra (es. per link esterno), modifica qui
+    // window.open('URL_DEL_TUO_PENALTY_PAGE','_blank');
+  </script>
+</body>
+</html>
